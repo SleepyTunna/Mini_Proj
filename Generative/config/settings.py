@@ -11,7 +11,7 @@ class Settings:
     
     # Server Configuration
     HOST: str = "0.0.0.0"
-    PORT: int = 8001  # Changed from 8000 to avoid conflict
+    PORT: int = int(os.getenv("PORT", 8003))  # Changed from 8000 to avoid conflict
     DEBUG: bool = os.getenv("DEBUG", "False").lower() == "true"
     
     # CORS Configuration
