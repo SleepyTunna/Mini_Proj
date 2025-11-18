@@ -1,29 +1,54 @@
-from fastapi import APIRouter, HTTPException, Depends
-from models.schemas import ChatMessage, ChatResponse, User
+from fastapi import APIRouter, HTTPException, Depends, Request
+from models.schemas import ChatMessage, ChatResponse, User, UserUpdate
 from services.ai_service import AIService
 from services.mock_user_service import user_service
 from dependencies import get_current_user
+from utils.logging import get_logger
+from utils.validation import sanitize_input
+from middleware.rate_limit_middleware import rate_limit
 from typing import Optional
 import json
 
+logger = get_logger(__name__)
 router = APIRouter(prefix="/chat", tags=["chat"])
 
 # Move AIService initialization inside the function to ensure proper environment loading
 # ai_service = AIService()  # This line will be removed
 
 @router.post("/", response_model=ChatResponse)
+@rate_limit("60/minute")  # Limit chat requests
 async def chat_with_career_assistant(
+    request: Request,
     chat_message: ChatMessage,
     current_user: Optional[User] = Depends(get_current_user)
 ):
     """
     Interactive career guidance chat powered by Gemini AI.
     Provides personalized roadmap guidance based on user's current skills and goals.
+    
+    Rate limited to 60 requests per minute
     """
     # Initialize AIService inside the function to ensure environment variables are loaded
     ai_service = AIService()
     
     try:
+        # Sanitize and validate message
+        if not chat_message.message or len(chat_message.message.strip()) == 0:
+            raise HTTPException(
+                status_code=400,
+                detail="Message cannot be empty"
+            )
+        
+        # Sanitize message to prevent XSS
+        sanitized_message = sanitize_input(chat_message.message, max_length=2000)
+        
+        if len(sanitized_message) < 3:
+            raise HTTPException(
+                status_code=400,
+                detail="Message is too short. Please provide more details."
+            )
+        
+        logger.info(f"Chat request from user: {current_user.email if current_user else 'anonymous'}")
         # Get user context
         user_skills = current_user.skills if current_user else ""
         user_expertise = current_user.expertise if current_user else "Beginner"
@@ -37,7 +62,7 @@ CURRENT USER PROFILE:
 - Name: {user_name}
 - Skills: {user_skills or "Just starting their journey"}
 - Experience: {user_expertise}
-- Latest Question: "{chat_message.message}"
+- Latest Question: "{sanitized_message}"
 
 YOUR ROLE AS PERSONAL CAREER MENTOR:
 
@@ -118,20 +143,22 @@ Let's create your personalized roadmap together! 🚪"""
         extracted_skills = []
         updated_skills = user_skills or ""
         
-        if any(keyword in chat_message.message.lower() for keyword in ['learned', 'learning', 'studying', 'know', 'experience', 'worked with', 'using']):
-            skill_extraction = ai_service.extract_skills_from_message(chat_message.message, user_skills or "")
+        if any(keyword in sanitized_message.lower() for keyword in ['learned', 'learning', 'studying', 'know', 'experience', 'worked with', 'using']):
+            skill_extraction = ai_service.extract_skills_from_message(sanitized_message, user_skills or "")
             extracted_skills = skill_extraction.get("extracted_skills", [])
             updated_skills = skill_extraction.get("updated_skills", user_skills or "")
             
             # Update user skills if new skills found
             if current_user and extracted_skills:
                 try:
-                    from models.schemas import UserUpdate
                     user_update = UserUpdate(skills=updated_skills)
                     await user_service.update_user(current_user.id, user_update)
+                    logger.info(f"Updated skills for user: {current_user.email}")
                     ai_response += f"\n\n✨ Great! I've noted that you have experience with: {', '.join([skill['skill'] for skill in extracted_skills])}. This opens up new opportunities for you!"
                 except Exception as e:
-                    print(f"Error updating user skills: {e}")
+                    logger.error(f"Error updating user skills: {e}", exc_info=True)
+        
+        logger.info("Chat response generated successfully")
         
         return ChatResponse(
             bot_message=ai_response,
@@ -140,19 +167,22 @@ Let's create your personalized roadmap together! 🚪"""
             user=current_user
         )
         
+    except HTTPException:
+        raise
     except Exception as e:
-        print(f"Chat error: {e}")
+        logger.error(f"Chat error: {e}", exc_info=True)
         raise HTTPException(
             status_code=500, 
-            detail=f"Sorry, I'm having trouble connecting right now. Please try again!"
+            detail="Sorry, I'm having trouble connecting right now. Please try again!"
         )
 
 @router.post("/update-skills", response_model=ChatResponse)
 async def update_skills_via_chat(
+    request: Request,
     chat_message: ChatMessage,
     current_user: Optional[User] = Depends(get_current_user)
 ):
     """
     Legacy endpoint - redirects to main chat endpoint
     """
-    return await chat_with_career_assistant(chat_message, current_user)
+    return await chat_with_career_assistant(request, chat_message, current_user)

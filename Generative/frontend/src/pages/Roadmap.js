@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAppContext } from '../context/AppContext';
 import { useNavigate } from 'react-router-dom';
 import { careerAPI } from '../services/api';
-import AIChatBot from '../components/AIChatBot';
+import '../styles/modern-theme.css';
 
 const Roadmap = () => {
   const [roadmapData, setRoadmapData] = useState(null);
@@ -350,13 +350,13 @@ const Roadmap = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-16 bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen pt-20 flex items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
         <div className="text-center">
           <div className="flex items-center justify-center mb-8">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Generating Your Roadmap</h1>
-          <p className="text-gray-600">
+          <h1 className="heading-large mb-4" style={{ color: 'var(--text-primary)' }}>Generating Your Roadmap</h1>
+          <p style={{ color: 'var(--text-secondary)' }}>
             Creating a personalized learning path for {currentSkills || 'your selected domain'}...
           </p>
         </div>
@@ -366,39 +366,41 @@ const Roadmap = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen pt-16 bg-gray-50">
+      <div className="min-h-screen pt-20" style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
         <div className="container mx-auto px-4 py-8">
           <div className="text-center">
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">Career Roadmap Setup</h1>
-            <p className="text-gray-600 mb-8">
+            <h1 className="heading-large mb-4" style={{ color: 'var(--text-primary)' }}>Career Roadmap Setup</h1>
+            <p className="mb-8" style={{ color: 'var(--text-secondary)' }}>
               {currentSkills && currentExpertise 
                 ? error 
                 : "To generate a personalized roadmap, please select your skills and expertise level."}
             </p>
             
             {!currentSkills || !currentExpertise ? (
-              <div className="bg-blue-50 border-l-4 border-blue-400 p-4 mb-6 max-w-2xl mx-auto">
+              <div className="card-modern border-l-4 p-4 mb-6 max-w-2xl mx-auto"
+                   style={{ borderLeftColor: 'var(--accent-color)' }}>
                 <div className="flex">
                   <div className="flex-shrink-0">
-                    <i className="fas fa-info-circle text-blue-400"></i>
+                    <i className="fas fa-info-circle" style={{ color: 'var(--accent-color)' }}></i>
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm text-blue-700">
-                      <strong>How to get started:</strong> Visit the home page to select your field of interest, 
+                    <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                      <strong style={{ color: 'var(--text-primary)' }}>How to get started:</strong> Visit the home page to select your field of interest, 
                       specialization, and expertise level. This will generate a personalized learning roadmap just for you!
                     </p>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 max-w-2xl mx-auto">
+              <div className="card-modern border-l-4 p-4 mb-6 max-w-2xl mx-auto"
+                   style={{ borderLeftColor: 'var(--accent-color)' }}>
                 <div className="flex">
                   <div className="flex-shrink-0">
-                    <i className="fas fa-exclamation-triangle text-yellow-400"></i>
+                    <i className="fas fa-exclamation-triangle" style={{ color: 'var(--accent-color)' }}></i>
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm text-yellow-700">
-                      <strong>Fallback Mode:</strong> Showing static career guidance while we resolve the issue.
+                    <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                      <strong style={{ color: 'var(--text-primary)' }}>Fallback Mode:</strong> Showing static career guidance while we resolve the issue.
                     </p>
                   </div>
                 </div>
@@ -407,12 +409,12 @@ const Roadmap = () => {
             
             {/* Static Career Guidance in Fallback Mode */}
             {currentSkills && currentExpertise && (
-              <div className="mt-8 bg-white rounded-lg shadow-lg p-6 max-w-4xl mx-auto">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">Learning Path for {currentSkills}</h2>
+              <div className="mt-8 card-modern p-6 max-w-4xl mx-auto">
+                <h2 className="heading-large mb-6" style={{ color: 'var(--text-primary)' }}>Learning Path for {currentSkills}</h2>
                 
                 {/* Learning Roadmap */}
                 <div className="mb-8">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-4">Suggested Learning Roadmap</h3>
+                  <h3 className="heading-medium mb-4" style={{ color: 'var(--text-primary)' }}>Suggested Learning Roadmap</h3>
                   <div className="space-y-4">
                     {[
                       {
@@ -437,21 +439,24 @@ const Roadmap = () => {
                         resources: ["Specialized courses", "Certifications", "Networking"]
                       }
                     ].map((step, index) => (
-                      <div key={index} className="flex items-start p-4 bg-white rounded-lg border-l-4 border-indigo-500">
-                        <div className="flex-shrink-0 w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center mr-4">
-                          <span className="text-indigo-800 font-bold">{step.step}</span>
+                      <div key={index} className="flex items-start p-4 card-modern border-l-4"
+                           style={{ borderLeftColor: 'var(--accent-color)' }}>
+                        <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mr-4"
+                             style={{ backgroundColor: 'var(--bg-tertiary)' }}>
+                          <span className="font-bold" style={{ color: 'var(--accent-color)' }}>{step.step}</span>
                         </div>
                         <div className="flex-grow">
                           <div className="flex justify-between items-start">
-                            <h4 className="font-semibold text-gray-900">{step.title}</h4>
-                            <span className="text-sm bg-indigo-100 text-indigo-800 px-2 py-1 rounded">
+                            <h4 className="font-semibold" style={{ color: 'var(--text-primary)' }}>{step.title}</h4>
+                            <span className="text-sm px-2 py-1 rounded"
+                                  style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--accent-color)' }}>
                               {step.duration}
                             </span>
                           </div>
-                          <p className="text-gray-600 mt-1">{step.description}</p>
+                          <p className="mt-1" style={{ color: 'var(--text-secondary)' }}>{step.description}</p>
                           <div className="mt-2">
-                            <span className="text-sm font-medium text-gray-700">Resources: </span>
-                            <span className="text-sm text-gray-600">{step.resources.join(', ')}</span>
+                            <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>Resources: </span>
+                            <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{step.resources.join(', ')}</span>
                           </div>
                         </div>
                       </div>
@@ -461,38 +466,38 @@ const Roadmap = () => {
                 
                 {/* Recommended Resources */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-white p-6 rounded-lg border border-gray-200">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3">📚 Recommended Books</h3>
+                  <div className="card-modern p-6">
+                    <h3 className="heading-medium mb-3" style={{ color: 'var(--text-primary)' }}>📚 Recommended Books</h3>
                     <ul className="space-y-2">
                       <li className="flex items-start">
-                        <i className="fas fa-book text-indigo-500 mt-1 mr-2"></i>
-                        <span className="text-gray-700">"Complete Guide to " + {currentSkills}</span>
+                        <i className="fas fa-book mt-1 mr-2" style={{ color: 'var(--accent-color)' }}></i>
+                        <span style={{ color: 'var(--text-secondary)' }}>"Complete Guide to " + {currentSkills}</span>
                       </li>
                       <li className="flex items-start">
-                        <i className="fas fa-book text-indigo-500 mt-1 mr-2"></i>
-                        <span className="text-gray-700">"Mastering " + {currentSkills} + " Skills"</span>
+                        <i className="fas fa-book mt-1 mr-2" style={{ color: 'var(--accent-color)' }}></i>
+                        <span style={{ color: 'var(--text-secondary)' }}>"Mastering " + {currentSkills} + " Skills"</span>
                       </li>
                       <li className="flex items-start">
-                        <i className="fas fa-book text-indigo-500 mt-1 mr-2"></i>
-                        <span className="text-gray-700">"Career Path in " + {currentSkills}</span>
+                        <i className="fas fa-book mt-1 mr-2" style={{ color: 'var(--accent-color)' }}></i>
+                        <span style={{ color: 'var(--text-secondary)' }}>"Career Path in " + {currentSkills}</span>
                       </li>
                     </ul>
                   </div>
                   
-                  <div className="bg-white p-6 rounded-lg border border-gray-200">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-3">📺 Recommended Videos</h3>
+                  <div className="card-modern p-6">
+                    <h3 className="heading-medium mb-3" style={{ color: 'var(--text-primary)' }}>📺 Recommended Videos</h3>
                     <ul className="space-y-2">
                       <li className="flex items-start">
-                        <i className="fab fa-youtube text-red-500 mt-1 mr-2"></i>
-                        <span className="text-gray-700">"Complete Course on " + {currentSkills}</span>
+                        <i className="fab fa-youtube mt-1 mr-2" style={{ color: 'var(--accent-color)' }}></i>
+                        <span style={{ color: 'var(--text-secondary)' }}>"Complete Course on " + {currentSkills}</span>
                       </li>
                       <li className="flex items-start">
-                        <i className="fab fa-youtube text-red-500 mt-1 mr-2"></i>
-                        <span className="text-gray-700">"Beginner's Guide to " + {currentSkills}</span>
+                        <i className="fab fa-youtube mt-1 mr-2" style={{ color: 'var(--accent-color)' }}></i>
+                        <span style={{ color: 'var(--text-secondary)' }}>"Beginner's Guide to " + {currentSkills}</span>
                       </li>
                       <li className="flex items-start">
-                        <i className="fab fa-youtube text-red-500 mt-1 mr-2"></i>
-                        <span className="text-gray-700">"Advanced " + {currentSkills} + " Techniques"</span>
+                        <i className="fab fa-youtube mt-1 mr-2" style={{ color: 'var(--accent-color)' }}></i>
+                        <span style={{ color: 'var(--text-secondary)' }}>"Advanced " + {currentSkills} + " Techniques"</span>
                       </li>
                     </ul>
                   </div>
@@ -501,16 +506,17 @@ const Roadmap = () => {
                 {/* YouTube Videos and Books Section */}
                 <div className="mt-8">
                   <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-xl font-semibold text-gray-900">Learning Resources</h3>
-                    <div className="flex space-x-2">
+                    <h3 className="heading-medium" style={{ color: 'var(--text-primary)' }}>Learning Resources</h3>
+                    <div className="flex space-x-2 flex-wrap gap-2">
                       <button
                         onClick={searchYouTubeVideos}
                         disabled={loadingVideos}
-                        className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors duration-200"
+                        className="btn-modern flex items-center space-x-2"
+                        style={{ opacity: loadingVideos ? 0.5 : 1 }}
                       >
                         {loadingVideos ? (
                           <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2" style={{ borderTopColor: 'var(--bg-primary)' }}></div>
                             <span>Loading...</span>
                           </>
                         ) : (
@@ -523,11 +529,12 @@ const Roadmap = () => {
                       <button
                         onClick={searchBooks}
                         disabled={loadingVideos}
-                        className="bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors duration-200"
+                        className="btn-modern flex items-center space-x-2"
+                        style={{ opacity: loadingVideos ? 0.5 : 1 }}
                       >
                         {loadingVideos ? (
                           <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2" style={{ borderTopColor: 'var(--bg-primary)' }}></div>
                             <span>Loading...</span>
                           </>
                         ) : (
@@ -540,11 +547,12 @@ const Roadmap = () => {
                       <button
                         onClick={searchCertifications}
                         disabled={loadingVideos}
-                        className="bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors duration-200"
+                        className="btn-modern flex items-center space-x-2"
+                        style={{ opacity: loadingVideos ? 0.5 : 1 }}
                       >
                         {loadingVideos ? (
                           <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2" style={{ borderTopColor: 'var(--bg-primary)' }}></div>
                             <span>Loading...</span>
                           </>
                         ) : (
@@ -612,22 +620,26 @@ const Roadmap = () => {
                   {/* Books Section */}
                   {showBooks && (
                     <div>
-                      <h4 className="text-lg font-semibold text-gray-900 mb-3">📚 Recommended Books</h4>
+                      <h4 className="heading-medium mb-3" style={{ color: 'var(--text-primary)' }}>📚 Recommended Books</h4>
                       <div className="grid grid-cols-1 gap-4">
                         {books.map((book, index) => (
-                          <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-gray-200">
+                          <div key={index} className="card-modern overflow-hidden hover:shadow-xl transition-shadow duration-300">
                             <div className="relative">
                               <img 
                                 src={book.thumbnail || 'https://via.placeholder.com/128x192?text=Book'} 
                                 alt={book.title}
                                 className="w-full h-32 object-contain p-2"
+                                style={{ borderColor: 'var(--border-color)' }}
                               />
-                              <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                              <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300"
+                                   style={{ backgroundColor: 'var(--bg-primary)', opacity: 0.3 }}
+                                   onMouseEnter={(e) => e.currentTarget.style.opacity = '0.7'}
+                                   onMouseLeave={(e) => e.currentTarget.style.opacity = '0'}>
                                 <a 
                                   href={book.url} 
                                   target="_blank" 
                                   rel="noopener noreferrer"
-                                  className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors duration-200"
+                                  className="btn-modern flex items-center space-x-2"
                                 >
                                   <i className="fas fa-book-open"></i>
                                   <span>View Book</span>
@@ -635,18 +647,18 @@ const Roadmap = () => {
                               </div>
                             </div>
                             <div className="p-3">
-                              <h4 className="text-md font-semibold mb-1 text-gray-900 line-clamp-2">
+                              <h4 className="text-md font-semibold mb-1 line-clamp-2" style={{ color: 'var(--text-primary)' }}>
                                 {book.title || 'Book Title'}
                               </h4>
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                                 {book.authors || 'Unknown Author'}
                               </p>
                               {book.description && (
-                                <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+                                <p className="text-xs mt-1 line-clamp-2" style={{ color: 'var(--text-tertiary)' }}>
                                   {book.description}
                                 </p>
                               )}
-                              <div className="flex justify-between text-xs text-gray-400 mt-1">
+                              <div className="flex justify-between text-xs mt-1" style={{ color: 'var(--text-tertiary)' }}>
                                 <span>{book.publishedDate || 'Unknown Date'}</span>
                                 <span>{book.pageCount || 'Unknown'} pages</span>
                               </div>
@@ -657,7 +669,8 @@ const Roadmap = () => {
                       <div className="text-center mt-4">
                         <button
                           onClick={() => setShowBooks(false)}
-                          className="text-sm text-gray-500 hover:text-gray-700"
+                          className="text-sm"
+                          style={{ color: 'var(--text-secondary)' }}
                         >
                           Hide Books
                         </button>
@@ -668,30 +681,30 @@ const Roadmap = () => {
                   {/* Certifications Section */}
                   {showCertifications && (
                     <div>
-                      <h4 className="text-lg font-semibold text-gray-900 mb-3">📜 Recommended Certifications</h4>
+                      <h4 className="heading-medium mb-3" style={{ color: 'var(--text-primary)' }}>📜 Recommended Certifications</h4>
                       <div className="grid grid-cols-1 gap-4">
                         {certifications.map((cert, index) => (
-                          <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-gray-200">
+                          <div key={index} className="card-modern overflow-hidden hover:shadow-xl transition-shadow duration-300">
                             <div className="p-4">
                               <div className="flex justify-between items-start mb-2">
-                                <h4 className="text-md font-semibold text-gray-900 line-clamp-2">
+                                <h4 className="text-md font-semibold line-clamp-2" style={{ color: 'var(--text-primary)' }}>
                                   {cert.title || cert.name || 'Certification Title'}
                                 </h4>
-                                <span className={`px-2 py-1 rounded text-xs font-medium ${
-                                  cert.type === 'Free' 
-                                    ? 'bg-green-100 text-green-800' 
-                                    : 'bg-blue-100 text-blue-800'
-                                }`}>
+                                <span className="px-2 py-1 rounded text-xs font-medium"
+                                      style={{ 
+                                        backgroundColor: 'var(--bg-tertiary)', 
+                                        color: 'var(--accent-color)'
+                                      }}>
                                   {cert.type || 'Paid'}
                                 </span>
                               </div>
-                              <p className="text-xs text-gray-600 mb-1">
+                              <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>
                                 Provider: {cert.provider || 'Unknown Provider'}
                               </p>
-                              <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+                              <p className="text-xs mt-1 line-clamp-2" style={{ color: 'var(--text-tertiary)' }}>
                                 {cert.description || 'No description available'}
                               </p>
-                              <div className="flex justify-between text-xs text-gray-400 mt-2">
+                              <div className="flex justify-between text-xs mt-2" style={{ color: 'var(--text-tertiary)' }}>
                                 <span>Difficulty: {cert.difficulty || 'Intermediate'}</span>
                                 <span>Duration: {cert.duration || '3-6 months'}</span>
                               </div>
@@ -700,7 +713,8 @@ const Roadmap = () => {
                                   href={cert.url} 
                                   target="_blank" 
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium"
+                                  className="inline-flex items-center text-sm font-medium"
+                                  style={{ color: 'var(--accent-color)' }}
                                 >
                                   <i className="fas fa-external-link-alt mr-1"></i>
                                   View Certification
@@ -713,7 +727,8 @@ const Roadmap = () => {
                       <div className="text-center mt-4">
                         <button
                           onClick={() => setShowCertifications(false)}
-                          className="text-sm text-gray-500 hover:text-gray-700"
+                          className="text-sm"
+                          style={{ color: 'var(--text-secondary)' }}
                         >
                           Hide Certifications
                         </button>
@@ -727,7 +742,7 @@ const Roadmap = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
               <button
                 onClick={() => navigate('/')}
-                className="inline-flex items-center px-6 py-3 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+                className="btn-modern inline-flex items-center"
               >
                 <i className="fas fa-home mr-2"></i>
                 Select Your Skills
@@ -736,20 +751,14 @@ const Roadmap = () => {
               {currentSkills && currentExpertise && (
                 <button
                   onClick={() => window.location.reload()}
-                  className="inline-flex items-center px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                  className="btn-modern inline-flex items-center"
                 >
                   <i className="fas fa-sync mr-2"></i>
                   Retry Loading
                 </button>
               )}
               
-              <button
-                onClick={() => navigate('/')}
-                className="inline-flex items-center px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
-              >
-                <i className="fas fa-arrow-left mr-2"></i>
-                Go Back Home
-              </button>
+
             </div>
           </div>
         </div>
@@ -764,6 +773,11 @@ const Roadmap = () => {
           <div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Learning Roadmap</h1>
             <p className="text-gray-600">Personalized path for {currentSkills || 'your selected domain'}</p>
+            {(!currentSkills || !currentExpertise) && (
+              <div className="mt-4 p-4 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700">
+                <p>⚠️ Skills or expertise level not properly set. Please go back and reselect your domain.</p>
+              </div>
+            )}
           </div>
           <button
             onClick={() => navigate('/')}
@@ -782,30 +796,34 @@ const Roadmap = () => {
               {/* Roadmap Steps */}
               <div>
                 <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-2xl font-semibold text-gray-900">Learning Steps</h2>
-                  <span className="text-sm text-gray-500">{roadmapData.roadmap?.length || 0} steps</span>
+                  <h2 className="heading-medium" style={{ color: 'var(--text-primary)' }}>Learning Steps</h2>
+                  <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>{roadmapData.roadmap?.length || 0} steps</span>
                 </div>
                 <div className="space-y-4">
                   {(roadmapData.roadmap || []).map((step, index) => (
                     <div 
                       key={index} 
-                      className="bg-white rounded-lg shadow p-6 border-l-4 border-indigo-500 hover:shadow-md transition-shadow duration-300"
+                      className="card-modern p-6 border-l-4 hover:shadow-md transition-shadow duration-300"
+                      style={{ borderLeftColor: 'var(--accent-color)' }}
                     >
                       <div className="flex items-start">
-                        <div className="flex-shrink-0 w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center mr-4">
-                          <span className="text-indigo-800 font-bold">{index + 1}</span>
+                        <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center mr-4"
+                             style={{ backgroundColor: 'var(--bg-tertiary)' }}>
+                          <span className="font-bold" style={{ color: 'var(--accent-color)' }}>{index + 1}</span>
                         </div>
                         <div className="flex-grow">
                           <div className="flex justify-between items-start">
-                            <h3 className="text-lg font-semibold text-gray-900">{step.title}</h3>
-                            <span className="text-sm bg-indigo-100 text-indigo-800 px-2 py-1 rounded">
+                            <h3 className="heading-medium" style={{ color: 'var(--text-primary)' }}>{step.title}</h3>
+                            <span className="text-sm px-2 py-1 rounded"
+                                  style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--accent-color)' }}>
                               {step.duration}
                             </span>
                           </div>
-                          <p className="text-gray-600 mt-1">{step.description}</p>
+                          <p className="mt-1" style={{ color: 'var(--text-secondary)' }}>{step.description}</p>
                           <div className="mt-2 flex flex-wrap gap-2">
                             {(step.resources || []).map((resource, resIndex) => (
-                              <span key={resIndex} className="px-2 py-1 bg-gray-100 text-gray-700 rounded text-sm">
+                              <span key={resIndex} className="px-2 py-1 rounded text-sm"
+                                    style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-secondary)' }}>
                                 {resource}
                               </span>
                             ))}
@@ -819,17 +837,19 @@ const Roadmap = () => {
 
               {/* Navigation to Flowchart */}
               <div>
-                <h2 className="text-2xl font-semibold text-gray-900 mb-4">Visual Learning Path</h2>
-                <div className="bg-gradient-to-br from-indigo-50 to-blue-100 rounded-xl shadow-lg p-6 mb-6 border border-indigo-200 transform transition-transform duration-300 hover:shadow-xl">
+                <h2 className="heading-medium mb-4" style={{ color: 'var(--text-primary)' }}>Visual Learning Path</h2>
+                <div className="card-modern p-6 mb-6 transform transition-transform duration-300 hover:shadow-xl"
+                     style={{ borderColor: 'var(--accent-color)' }}>
                   <div className="text-center mb-5">
-                    <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 rounded-full mb-4">
-                      <i className="fas fa-project-diagram text-indigo-600 text-2xl"></i>
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4"
+                         style={{ backgroundColor: 'var(--bg-tertiary)' }}>
+                      <i className="fas fa-project-diagram text-2xl" style={{ color: 'var(--accent-color)' }}></i>
                     </div>
-                    <p className="text-gray-700 mb-4 text-lg">View your learning path as an interactive flowchart for better visualization.</p>
+                    <p className="mb-4 text-lg" style={{ color: 'var(--text-secondary)' }}>View your learning path as an interactive flowchart for better visualization.</p>
                   </div>
                   <button
                     onClick={() => navigate('/flowchart')}
-                    className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-6 py-4 rounded-xl flex items-center justify-center space-x-3 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-lg font-semibold"
+                    className="btn-modern w-full px-6 py-4 flex items-center justify-center space-x-3 text-lg"
                   >
                     <i className="fas fa-project-diagram"></i>
                     <span>View Interactive Flowchart</span>
@@ -840,16 +860,17 @@ const Roadmap = () => {
                 {/* YouTube Videos and Books Section */}
                 <div className="mt-8">
                   <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-xl font-semibold text-gray-900">Related Learning Resources</h3>
-                    <div className="flex space-x-2">
+                    <h3 className="heading-medium" style={{ color: 'var(--text-primary)' }}>Related Learning Resources</h3>
+                    <div className="flex space-x-2 flex-wrap gap-2">
                       <button
                         onClick={searchYouTubeVideos}
                         disabled={loadingVideos}
-                        className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 disabled:from-red-400 disabled:to-red-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-all duration-200 shadow-md hover:shadow-lg"
+                        className="btn-modern flex items-center space-x-2"
+                        style={{ opacity: loadingVideos ? 0.5 : 1 }}
                       >
                         {loadingVideos ? (
                           <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2" style={{ borderTopColor: 'var(--bg-primary)' }}></div>
                             <span>Loading...</span>
                           </>
                         ) : (
@@ -862,11 +883,12 @@ const Roadmap = () => {
                       <button
                         onClick={searchBooks}
                         disabled={loadingVideos}
-                        className="bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 disabled:from-green-400 disabled:to-green-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-all duration-200 shadow-md hover:shadow-lg"
+                        className="btn-modern flex items-center space-x-2"
+                        style={{ opacity: loadingVideos ? 0.5 : 1 }}
                       >
                         {loadingVideos ? (
                           <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2" style={{ borderTopColor: 'var(--bg-primary)' }}></div>
                             <span>Loading...</span>
                           </>
                         ) : (
@@ -879,11 +901,12 @@ const Roadmap = () => {
                       <button
                         onClick={searchCourses}
                         disabled={loadingVideos}
-                        className="bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 disabled:from-indigo-400 disabled:to-indigo-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-all duration-200 shadow-md hover:shadow-lg"
+                        className="btn-modern flex items-center space-x-2"
+                        style={{ opacity: loadingVideos ? 0.5 : 1 }}
                       >
                         {loadingVideos ? (
                           <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2" style={{ borderTopColor: 'var(--bg-primary)' }}></div>
                             <span>Loading...</span>
                           </>
                         ) : (
@@ -896,11 +919,12 @@ const Roadmap = () => {
                       <button
                         onClick={searchCertifications}
                         disabled={loadingVideos}
-                        className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-blue-400 disabled:to-blue-500 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-all duration-200 shadow-md hover:shadow-lg"
+                        className="btn-modern flex items-center space-x-2"
+                        style={{ opacity: loadingVideos ? 0.5 : 1 }}
                       >
                         {loadingVideos ? (
                           <>
-                            <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                            <div className="animate-spin rounded-full h-4 w-4 border-b-2" style={{ borderTopColor: 'var(--bg-primary)' }}></div>
                             <span>Loading...</span>
                           </>
                         ) : (
@@ -912,6 +936,13 @@ const Roadmap = () => {
                       </button>
                     </div>
                   </div>
+                  
+                  {/* Display message if no resources are found */}
+                  {!showYouTubeVideos && !showBooks && !showCertifications && !showCourses && (
+                    <div className="text-center py-8" style={{ color: 'var(--text-secondary)' }}>
+                      <p>Click the buttons above to find learning resources for {currentSkills || 'your selected domain'}.</p>
+                    </div>
+                  )}
 
                   {/* YouTube Videos Section */}
                   {showYouTubeVideos && (
@@ -968,22 +999,26 @@ const Roadmap = () => {
                   {/* Books Section */}
                   {showBooks && (
                     <div>
-                      <h4 className="text-lg font-semibold text-gray-900 mb-3">📚 Recommended Books</h4>
+                      <h4 className="heading-medium mb-3" style={{ color: 'var(--text-primary)' }}>📚 Recommended Books</h4>
                       <div className="grid grid-cols-1 gap-4">
                         {books.map((book, index) => (
-                          <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-gray-200">
+                          <div key={index} className="card-modern overflow-hidden hover:shadow-xl transition-shadow duration-300">
                             <div className="relative">
                               <img 
                                 src={book.thumbnail || 'https://via.placeholder.com/128x192?text=Book'} 
                                 alt={book.title}
                                 className="w-full h-32 object-contain p-2"
+                                style={{ borderColor: 'var(--border-color)' }}
                               />
-                              <div className="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
+                              <div className="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300"
+                                   style={{ backgroundColor: 'var(--bg-primary)', opacity: 0.3 }}
+                                   onMouseEnter={(e) => e.currentTarget.style.opacity = '0.7'}
+                                   onMouseLeave={(e) => e.currentTarget.style.opacity = '0'}>
                                 <a 
                                   href={book.url} 
                                   target="_blank" 
                                   rel="noopener noreferrer"
-                                  className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors duration-200"
+                                  className="btn-modern flex items-center space-x-2"
                                 >
                                   <i className="fas fa-book-open"></i>
                                   <span>View Book</span>
@@ -991,18 +1026,18 @@ const Roadmap = () => {
                               </div>
                             </div>
                             <div className="p-3">
-                              <h4 className="text-md font-semibold mb-1 text-gray-900 line-clamp-2">
+                              <h4 className="text-md font-semibold mb-1 line-clamp-2" style={{ color: 'var(--text-primary)' }}>
                                 {book.title || 'Book Title'}
                               </h4>
-                              <p className="text-xs text-gray-600">
+                              <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                                 {book.authors || 'Unknown Author'}
                               </p>
                               {book.description && (
-                                <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+                                <p className="text-xs mt-1 line-clamp-2" style={{ color: 'var(--text-tertiary)' }}>
                                   {book.description}
                                 </p>
                               )}
-                              <div className="flex justify-between text-xs text-gray-400 mt-1">
+                              <div className="flex justify-between text-xs mt-1" style={{ color: 'var(--text-tertiary)' }}>
                                 <span>{book.publishedDate || 'Unknown Date'}</span>
                                 <span>{book.pageCount || 'Unknown'} pages</span>
                               </div>
@@ -1013,7 +1048,8 @@ const Roadmap = () => {
                       <div className="text-center mt-4">
                         <button
                           onClick={() => setShowBooks(false)}
-                          className="text-sm text-gray-500 hover:text-gray-700"
+                          className="text-sm"
+                          style={{ color: 'var(--text-secondary)' }}
                         >
                           Hide Books
                         </button>
@@ -1024,30 +1060,30 @@ const Roadmap = () => {
                   {/* Certifications Section */}
                   {showCertifications && (
                     <div>
-                      <h4 className="text-lg font-semibold text-gray-900 mb-3">📜 Recommended Certifications</h4>
+                      <h4 className="heading-medium mb-3" style={{ color: 'var(--text-primary)' }}>📜 Recommended Certifications</h4>
                       <div className="grid grid-cols-1 gap-4">
                         {certifications.map((cert, index) => (
-                          <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-gray-200">
+                          <div key={index} className="card-modern overflow-hidden hover:shadow-xl transition-shadow duration-300">
                             <div className="p-4">
                               <div className="flex justify-between items-start mb-2">
-                                <h4 className="text-md font-semibold text-gray-900 line-clamp-2">
+                                <h4 className="text-md font-semibold line-clamp-2" style={{ color: 'var(--text-primary)' }}>
                                   {cert.title || cert.name || 'Certification Title'}
                                 </h4>
-                                <span className={`px-2 py-1 rounded text-xs font-medium ${
-                                  cert.type === 'Free' 
-                                    ? 'bg-green-100 text-green-800' 
-                                    : 'bg-blue-100 text-blue-800'
-                                }`}>
+                                <span className="px-2 py-1 rounded text-xs font-medium"
+                                      style={{ 
+                                        backgroundColor: 'var(--bg-tertiary)', 
+                                        color: 'var(--accent-color)'
+                                      }}>
                                   {cert.type || 'Paid'}
                                 </span>
                               </div>
-                              <p className="text-xs text-gray-600 mb-1">
+                              <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>
                                 Provider: {cert.provider || 'Unknown Provider'}
                               </p>
-                              <p className="text-xs text-gray-500 mt-1 line-clamp-2">
+                              <p className="text-xs mt-1 line-clamp-2" style={{ color: 'var(--text-tertiary)' }}>
                                 {cert.description || 'No description available'}
                               </p>
-                              <div className="flex justify-between text-xs text-gray-400 mt-2">
+                              <div className="flex justify-between text-xs mt-2" style={{ color: 'var(--text-tertiary)' }}>
                                 <span>Difficulty: {cert.difficulty || 'Intermediate'}</span>
                                 <span>Duration: {cert.duration || '3-6 months'}</span>
                               </div>
@@ -1056,7 +1092,8 @@ const Roadmap = () => {
                                   href={cert.url} 
                                   target="_blank" 
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium"
+                                  className="inline-flex items-center text-sm font-medium"
+                                  style={{ color: 'var(--accent-color)' }}
                                 >
                                   <i className="fas fa-external-link-alt mr-1"></i>
                                   View Certification
@@ -1069,7 +1106,8 @@ const Roadmap = () => {
                       <div className="text-center mt-4">
                         <button
                           onClick={() => setShowCertifications(false)}
-                          className="text-sm text-gray-500 hover:text-gray-700"
+                          className="text-sm"
+                          style={{ color: 'var(--text-secondary)' }}
                         >
                           Hide Certifications
                         </button>
@@ -1080,27 +1118,27 @@ const Roadmap = () => {
                   {/* Courses Section */}
                   {showCourses && (
                     <div>
-                      <h4 className="text-lg font-semibold text-gray-900 mb-3">📖 Recommended Courses</h4>
+                      <h4 className="heading-medium mb-3" style={{ color: 'var(--text-primary)' }}>📖 Recommended Courses</h4>
                       <div className="grid grid-cols-1 gap-4">
                         {courses.map((course, index) => (
-                          <div key={index} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-gray-200">
+                          <div key={index} className="card-modern overflow-hidden hover:shadow-xl transition-shadow duration-300">
                             <div className="p-4">
                               <div className="flex justify-between items-start mb-2">
-                                <h4 className="text-md font-semibold text-gray-900 line-clamp-2">
+                                <h4 className="text-md font-semibold line-clamp-2" style={{ color: 'var(--text-primary)' }}>
                                   {course.title || 'Course Title'}
                                 </h4>
-                                <span className={`px-2 py-1 rounded text-xs font-medium ${
-                                  course.type === 'Free' 
-                                    ? 'bg-green-100 text-green-800' 
-                                    : 'bg-blue-100 text-blue-800'
-                                }`}>
+                                <span className="px-2 py-1 rounded text-xs font-medium"
+                                      style={{ 
+                                        backgroundColor: 'var(--bg-tertiary)', 
+                                        color: 'var(--accent-color)'
+                                      }}>
                                   {course.type || 'Paid'}
                                 </span>
                               </div>
-                              <p className="text-xs text-gray-600 mb-1">
+                              <p className="text-xs mb-1" style={{ color: 'var(--text-secondary)' }}>
                                 Provider: {course.provider || 'Unknown Provider'}
                               </p>
-                              <div className="flex justify-between text-xs text-gray-400 mt-2">
+                              <div className="flex justify-between text-xs mt-2" style={{ color: 'var(--text-tertiary)' }}>
                                 <span>Difficulty: {course.difficulty || 'Intermediate'}</span>
                                 <span>Duration: {course.duration || '3-6 months'}</span>
                               </div>
@@ -1109,7 +1147,8 @@ const Roadmap = () => {
                                   href={course.url} 
                                   target="_blank" 
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center text-blue-600 hover:text-blue-800 text-sm font-medium"
+                                  className="inline-flex items-center text-sm font-medium"
+                                  style={{ color: 'var(--accent-color)' }}
                                 >
                                   <i className="fas fa-external-link-alt mr-1"></i>
                                   View Course
@@ -1122,7 +1161,8 @@ const Roadmap = () => {
                       <div className="text-center mt-4">
                         <button
                           onClick={() => setShowCourses(false)}
-                          className="text-sm text-gray-500 hover:text-gray-700"
+                          className="text-sm"
+                          style={{ color: 'var(--text-secondary)' }}
                         >
                           Hide Courses
                         </button>
@@ -1135,9 +1175,6 @@ const Roadmap = () => {
           </div>
         ) : null}
       </div>
-      
-      {/* AI Chat Bot */}
-      {showChatBot && <AIChatBot />}
     </div>
   );
 };

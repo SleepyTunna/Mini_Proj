@@ -1,83 +1,86 @@
 # MARGDARSHAN - AI-Powered Career Guidance Platform
-# Python Dependencies
+# Python Dependencies - Upgraded to Latest Stable Versions
 
 # Core Framework
-fastapi==0.104.1
-uvicorn[standard]==0.24.0
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
 
 # AI and Machine Learning
-google-generativeai==0.3.2
-google-cloud-aiplatform==1.38.0
-google-cloud-firestore==2.13.1
-vertexai==1.38.0
+google-generativeai==0.8.3
+google-cloud-aiplatform==1.68.0
+google-cloud-firestore==2.18.0
+vertexai==1.68.0
 
 # HTTP Client and Async Support
-httpx==0.25.2
-aiohttp==3.9.1
-requests==2.31.0
+httpx==0.27.2
+aiohttp==3.11.0
+requests==2.32.3
+tenacity==9.0.0  # Retry library for robust API calls
 
 # Data Processing and Validation
-pydantic==2.5.0
-pydantic-settings==2.1.0
-pandas==2.1.4
-numpy==1.25.2
+pydantic==2.9.2
+pydantic-settings==2.5.2
+pandas==2.2.3
+numpy==2.1.1
 
 # Environment and Configuration
-python-dotenv==1.0.0
-python-multipart==0.0.6
+python-dotenv==1.0.1
+python-multipart==0.0.12
 
 # CORS and Security
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
-python-multipart==0.0.6
+cryptography==43.0.1  # Latest security updates
 
 # Database Support
-sqlalchemy==2.0.23
-alembic==1.13.1
-psycopg2-binary==2.9.9
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg2-binary==2.9.10
 
 # Testing Framework
-pytest==7.4.3
-pytest-asyncio==0.21.1
-pytest-mock==3.12.0
-httpx==0.25.2
+pytest==8.3.3
+pytest-asyncio==0.24.0
+pytest-mock==3.14.0
+pytest-cov==6.0.0  # Coverage reporting
 
 # Development Tools
-black==23.11.0
-flake8==6.1.0
-mypy==1.7.1
-pre-commit==3.6.0
+black==24.8.0
+flake8==7.1.1
+mypy==1.11.2
+pre-commit==4.0.1
+ruff==0.6.9  # Fast Python linter
 
 # Optional AI Services
 # Uncomment if using these services
-# transformers==4.36.0
-# torch==2.1.1
-# openai==1.3.8
-# anthropic==0.7.8
+# transformers==4.46.0
+# torch==2.5.0
+# openai==1.51.0
+# anthropic==0.34.2
 
 # Deployment and Production
-gunicorn==21.2.0
-python-multipart==0.0.6
+gunicorn==23.0.0
 
 # Monitoring and Logging
-structlog==23.2.0
-loguru==0.7.2
+structlog==24.4.0
+loguru==0.7.3
 
 # Date and Time Handling
-python-dateutil==2.8.2
+python-dateutil==2.9.0.post0
 
 # JSON Processing
-orjson==3.9.10
+orjson==3.10.7
 
 # Regular Expressions (enhanced)
-regex==2023.10.3
+regex==2024.11.6
 
 # Performance and Caching
-redis==5.0.1
-cachetools==5.3.2
+redis==5.2.0
+cachetools==5.4.0
+aiocache==0.12.2  # Async caching support
 
 # Background Tasks
-celery==5.3.4
+celery==5.4.0
+redis==5.2.0  # Required for Celery broker
 
 # File Handling
 python-magic==0.4.27
@@ -86,14 +89,21 @@ python-magic==0.4.27
 emails==0.6
 
 # Template Engine (if needed)
-jinja2==3.1.2
+jinja2==3.1.4
 
 # Additional Utilities
-python-slugify==8.0.1
-bcrypt==4.1.2
+python-slugify==8.0.4
+bcrypt==4.2.0
+
+# Rate Limiting
+slowapi==0.1.9  # Rate limiting for FastAPI
+
+# Validation and Sanitization
+email-validator==2.2.0
+bleach==6.2.0  # HTML sanitization
 
 # YouTube API Integration
 # Using custom endpoint: https://abhi-api.vercel.app/api/search/yts
 
 # Google Books API Integration
-# Using official Google Books API: https://www.googleapis.com/books/v1/volumes# Using official Google Books API: https://www.googleapis.com/books/v1/volumes
+# Using official Google Books API: https://www.googleapis.com/books/v1/volumes

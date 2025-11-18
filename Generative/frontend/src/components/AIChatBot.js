@@ -6,7 +6,7 @@ const AIChatBot = () => {
   const [messages, setMessages] = useState([
     {
       id: 1,
-      text: "Hello! 👋 I'm your TourGuide, here to help you navigate your career journey. What would you like to explore today?",
+      text: "Hello! 👋 I'm your AI Career Assistant, here to help you navigate your career journey. What would you like to explore today?",
       sender: 'ai',
       timestamp: new Date()
     }
@@ -184,7 +184,7 @@ const AIChatBot = () => {
           <div className="bg-indigo-600 text-white p-4 rounded-t-lg flex justify-between items-center">
             <h3 className="font-semibold flex items-center">
               <i className="fas fa-robot mr-2"></i>
-              TourGuide - Your Career Buddy
+              AI Career Assistant
             </h3>
             <button 
               onClick={toggleChat}

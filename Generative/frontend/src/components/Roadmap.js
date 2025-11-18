@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useAppContext } from '../context/AppContext';
 import { useNavigate } from 'react-router-dom';
 import { careerAPI } from '../services/api';
-import TourGuide from './TourGuide';
+
 
 const Roadmap = () => {
   const [showYouTubeVideos, setShowYouTubeVideos] = useState(false);
@@ -647,11 +647,7 @@ const Roadmap = () => {
           </div>
         )}
         
-        {/* Tour Guide Section */}
-        <div className="mb-12">
-          <h3 className="text-2xl font-bold mb-6 text-gray-800 professional-heading">Personalized Tour Guide</h3>
-          <TourGuide />
-        </div>
+
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {roadmapSteps.map((step, index) => (

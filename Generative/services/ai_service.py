@@ -1,10 +1,18 @@
 import json
 import os
 import requests
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 from datetime import datetime
 import re
 import random
+
+# Import utilities
+from utils.logging import get_logger
+from utils.retry import retry_with_backoff, async_retry_with_backoff
+from utils.cache import CacheManager, cached
+from config.settings import settings
+
+logger = get_logger(__name__)
 
 # Handle optional imports with try/except blocks
 VERTEX_AI_AVAILABLE = False
@@ -66,60 +74,11 @@ except ImportError:
 
 from models.schemas import CareerPath, Course, RoadmapStep, MockTestQuestion
 
-# Currency conversion utility
-def convert_usd_to_inr(usd_range: str) -> str:
-    """
-    Convert USD salary range to INR
-    Args:
-        usd_range: String like '$60,000 - $120,000'
-    Returns:
-        String like '₹49.80 lakhs - ₹99.60 lakhs'
-    """
-    # Exchange rate: 1 USD = 88.09 INR (current rate)
-    USD_TO_INR = 88.09
-    
-    # Extract numbers from USD range - use proper regex
-    numbers = re.findall(r'\$([0-9,]+)', usd_range)
-    if len(numbers) >= 2:
-        try:
-            # Remove commas and convert to int
-            usd_min = int(numbers[0].replace(',', ''))
-            usd_max = int(numbers[1].replace(',', ''))
-            
-            # Convert to INR
-            inr_min = usd_min * USD_TO_INR
-            inr_max = usd_max * USD_TO_INR
-            
-            # Format as Indian currency (with lakhs format)
-            def format_inr(amount):
-                # Convert to lakhs format for better readability
-                if amount >= 10000000:  # 1 crore or more
-                    crores = amount // 10000000
-                    lakhs = (amount % 10000000) // 100000
-                    if lakhs > 0:
-                        return f"₹{crores}.{lakhs:02d} crores"
-                    else:
-                        return f"₹{crores} crores"
-                elif amount >= 100000:  # 1 lakh or more
-                    lakhs = amount // 100000
-                    thousands = (amount % 100000) // 1000
-                    if thousands > 0:
-                        return f"₹{lakhs}.{thousands:02d} lakhs"
-                    else:
-                        return f"₹{lakhs} lakhs"
-                else:
-                    # Format with commas for amounts less than 1 lakh
-                    return f"₹{amount:,}"
-            
-            return f"{format_inr(inr_min)} - {format_inr(inr_max)}"
-            
-        except ValueError:
-            return usd_range  # Return original if conversion fails
-    
-    return usd_range  # Return original if parsing fails
+# Import currency utility from utils
+from utils.currency import convert_usd_to_inr
 
 class AIService:
-    """Service for handling AI-related operations with multiple AI provider fallbacks"""
+    """Enhanced service for handling AI-related operations with multiple AI provider fallbacks, caching, and retry logic"""
     
     def __init__(self):
         """Initialize the AI service with Vertex AI as primary and fallbacks"""
@@ -127,6 +86,17 @@ class AIService:
         self.vertex_ai_available = VERTEX_AI_AVAILABLE
         self.model = None
         self.firestore_client = None
+        
+        # Initialize cache if enabled
+        if settings.CACHE_ENABLED:
+            self.cache = CacheManager(
+                maxsize=settings.CACHE_MAX_SIZE,
+                ttl=settings.CACHE_TTL_SECONDS
+            )
+            logger.info("AI service cache initialized")
+        else:
+            self.cache = None
+            logger.info("AI service cache disabled")
         
         # Initialize Vertex AI if available
         if self.vertex_ai_available:
@@ -242,8 +212,35 @@ class AIService:
         except:
             return False
     
-    def _generate_with_fallback_ai(self, prompt: str) -> str:
-        """Try different AI services as fallbacks with enhanced Gemini integration"""
+    def _generate_with_fallback_ai(self, prompt: str, use_cache: bool = True) -> str:
+        """
+        Try different AI services as fallbacks with enhanced Gemini integration, caching, and retry logic
+        
+        Args:
+            prompt: The prompt to send to AI services
+            use_cache: Whether to use cache for this request
+        
+        Returns:
+            AI-generated response text
+        """
+        # Check cache first if enabled
+        if use_cache and self.cache:
+            import hashlib
+            cache_key = f"ai_response:{hashlib.md5(prompt.encode()).hexdigest()}"
+            cached_response = self.cache.get(cache_key)
+            if cached_response:
+                logger.debug("Returning cached AI response")
+                return cached_response
+        
+        # Retry wrapper for API calls
+        @retry_with_backoff(
+            max_attempts=settings.API_RETRY_MAX_ATTEMPTS,
+            initial_delay=settings.API_RETRY_INITIAL_DELAY,
+            max_delay=settings.API_RETRY_MAX_DELAY,
+            exceptions=(requests.RequestException, Exception)
+        )
+        def _make_api_request(url, payload, headers, timeout):
+            return requests.post(url, json=payload, headers=headers, timeout=timeout)
         
         # Try Google Generative AI first (Gemini) - Primary service
         if self.fallback_apis['google_genai']:
@@ -415,7 +412,7 @@ class AIService:
                 print(f"OpenAI-compatible API request failed: {e}")
         
         # If all AI services fail, return empty string (caller handles fallback)
-        print("⚠️ All AI services failed, using static fallback")
+        logger.warning("All AI services failed, using static fallback")
         return ""
     
     def generate_personalized_roadmap(self, user_skills: str, career_goal: str, experience_level: str) -> str:
@@ -519,8 +516,26 @@ Hey there, future rockstar! 👋 I'm so excited to help guide you on your journe
 Remember, every expert was once a beginner. You've got this, and I'm cheering you on every step of the way! 🌈✨
         """
     
-    def generate_career_analysis(self, skills: str, expertise: str) -> Dict[str, Any]:
-        """Generate career analysis using available AI services with fallbacks"""
+    def generate_career_analysis(self, skills: str, expertise: str, use_cache: bool = True) -> Dict[str, Any]:
+        """
+        Generate career analysis using available AI services with fallbacks, caching, and retry logic
+        
+        Args:
+            skills: User's skills
+            expertise: User's expertise level
+            use_cache: Whether to use cache for this request
+        
+        Returns:
+            Dictionary containing career analysis data
+        """
+        # Check cache first if enabled
+        if use_cache and self.cache:
+            import hashlib
+            cache_key = f"career_analysis:{hashlib.md5(f'{skills}:{expertise}'.encode()).hexdigest()}"
+            cached_result = self.cache.get(cache_key)
+            if cached_result:
+                logger.info("Returning cached career analysis")
+                return cached_result
         
         prompt = f"""
         Based on the following skills and expertise, provide a comprehensive career analysis:
@@ -628,8 +643,17 @@ Remember, every expert was once a beginner. You've got this, and I'm cheering yo
                     print(f"Response preview: {ai_response[:200] if ai_response else 'No response'}...")
         
         # Fallback to static response
-        print("📊 Using enhanced static career analysis")
-        return self._create_enhanced_fallback_response(skills, expertise)
+        logger.info("Using enhanced static career analysis")
+        result = self._create_enhanced_fallback_response(skills, expertise)
+        
+        # Cache the result if caching is enabled
+        if use_cache and self.cache:
+            import hashlib
+            cache_key = f"career_analysis:{hashlib.md5(f'{skills}:{expertise}'.encode()).hexdigest()}"
+            self.cache.set(cache_key, result)
+            logger.debug("Cached career analysis result")
+        
+        return result
     
     def _fix_json_format(self, json_str: str) -> str:
         """Attempt to fix common JSON formatting issues"""

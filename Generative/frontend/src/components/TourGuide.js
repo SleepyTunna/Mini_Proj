@@ -38,7 +38,7 @@ const TourGuide = () => {
       setChatMessages([
         {
           id: 1,
-          text: `Hello! 👋 I'm your TourGuide for ${currentSkills}. I'm here to answer any questions you have about your learning journey. What would you like to know?`,
+          text: `Hello! 👋 I'm your Career Guide for ${currentSkills}. I'm here to answer any questions you have about your learning journey. What would you like to know?`,
           sender: 'ai',
           timestamp: new Date()
         }
@@ -126,7 +126,7 @@ const TourGuide = () => {
         <div className="flex items-center justify-center mb-4">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
         </div>
-        <h3 className="text-lg font-medium text-gray-900">Generating Your Personalized Tour Guide</h3>
+        <h3 className="text-lg font-medium text-gray-900">Generating Your Personalized Career Guide</h3>
         <p className="text-gray-600 mt-2">Creating a step-by-step guide for your {currentSkills || 'selected domain'} journey...</p>
       </div>
     );
@@ -138,7 +138,7 @@ const TourGuide = () => {
         <div className="text-red-500 mb-4">
           <i className="fas fa-exclamation-circle text-3xl"></i>
         </div>
-        <h3 className="text-lg font-medium text-gray-900">Error Loading Tour Guide</h3>
+        <h3 className="text-lg font-medium text-gray-900">Error Loading Career Guide</h3>
         <p className="text-gray-600 mt-2">{error}</p>
         <button
           onClick={fetchTourGuide}
@@ -156,8 +156,8 @@ const TourGuide = () => {
         <div className="text-gray-400 mb-4">
           <i className="fas fa-route text-3xl"></i>
         </div>
-        <h3 className="text-lg font-medium text-gray-900">Personalized Tour Guide</h3>
-        <p className="text-gray-600 mt-2">Provide your skills and expertise to get a personalized tour guide for your career journey.</p>
+        <h3 className="text-lg font-medium text-gray-900">Personalized Career Guide</h3>
+        <p className="text-gray-600 mt-2">Provide your skills and expertise to get a personalized career guide for your journey.</p>
       </div>
     );
   }
@@ -168,7 +168,7 @@ const TourGuide = () => {
     <div className="bg-white rounded-lg shadow">
       <div className="p-6 border-b border-gray-200">
         <div className="flex justify-between items-center">
-          <h2 className="text-xl font-bold text-gray-900">Your Career Tour Guide</h2>
+          <h2 className="text-xl font-bold text-gray-900">Your Career Guide</h2>
           <span className="text-sm font-medium text-indigo-600">
             Step {activeStep + 1} of {tourData.roadmap.length}
           </span>
@@ -247,7 +247,7 @@ const TourGuide = () => {
       {/* Chat Section */}
       <div className="border-t border-gray-200 p-6">
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-semibold text-gray-900">Ask Your TourGuide</h3>
+          <h3 className="text-lg font-semibold text-gray-900">Ask Your Career Guide</h3>
           <button 
             onClick={() => setIsChatOpen(!isChatOpen)}
             className="text-indigo-600 hover:text-indigo-800"

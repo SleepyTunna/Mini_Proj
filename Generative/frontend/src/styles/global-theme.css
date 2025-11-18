@@ -1,0 +1,213 @@
+/* Global Theme Override - Ensures ALL elements use theme variables */
+/* This file MUST override all hardcoded colors for consistent light mode styling */
+
+/* Force all backgrounds and text to use theme variables */
+* {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
+/* Override ALL Tailwind color classes with theme variables */
+/* This ensures consistent light mode styling */
+
+/* Background Colors */
+.bg-white,
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-200,
+.bg-blue-50,
+.bg-yellow-50,
+.bg-green-50,
+.bg-red-50 {
+  background-color: var(--bg-primary) !important;
+}
+
+.bg-gray-800,
+.bg-gray-900,
+.bg-black {
+  background-color: var(--bg-secondary) !important;
+}
+
+.bg-indigo-100,
+.bg-blue-100,
+.bg-green-100 {
+  background-color: var(--bg-tertiary) !important;
+}
+
+/* Text Colors */
+.text-white {
+  color: var(--text-primary) !important;
+}
+
+.text-black,
+.text-gray-900,
+.text-gray-800,
+.text-gray-700 {
+  color: var(--text-primary) !important;
+}
+
+.text-gray-600,
+.text-gray-500,
+.text-gray-400 {
+  color: var(--text-secondary) !important;
+}
+
+.text-blue-700,
+.text-yellow-700,
+.text-green-800,
+.text-blue-800,
+.text-indigo-800,
+.text-red-700 {
+  color: var(--text-secondary) !important;
+}
+
+/* Border Colors */
+.border-gray-200,
+.border-gray-300,
+.border-gray-400,
+.border-indigo-200 {
+  border-color: var(--border-color) !important;
+}
+
+.border-blue-400,
+.border-yellow-400,
+.border-indigo-500,
+.border-green-500 {
+  border-color: var(--accent-color) !important;
+}
+
+/* Card backgrounds - use card color */
+.card-modern,
+.bg-white {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Shadows adapt to theme */
+.shadow-lg,
+.shadow-md,
+.shadow-sm {
+  box-shadow: var(--shadow-md) !important;
+}
+
+/* Input fields */
+input,
+textarea,
+select {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-tertiary) !important;
+}
+
+/* Links */
+a {
+  color: var(--accent-color) !important;
+}
+
+/* Buttons - override all button colors */
+button {
+  background-color: var(--accent-color) !important;
+  color: var(--bg-primary) !important;
+  border-color: var(--accent-color) !important;
+}
+
+button:hover {
+  background-color: var(--accent-dark) !important;
+  border-color: var(--accent-dark) !important;
+}
+
+/* Specific button overrides */
+.bg-indigo-600,
+.bg-blue-600,
+.bg-green-600,
+.bg-red-600,
+.bg-purple-600 {
+  background-color: var(--accent-color) !important;
+}
+
+.hover\:bg-indigo-700:hover,
+.hover\:bg-blue-700:hover,
+.hover\:bg-green-700:hover,
+.hover\:bg-red-700:hover,
+.hover\:bg-purple-700:hover {
+  background-color: var(--accent-dark) !important;
+}
+
+/* Text color overrides for buttons */
+.text-indigo-600,
+.text-blue-600,
+.text-green-600,
+.text-red-600 {
+  color: var(--accent-color) !important;
+}
+
+/* Border overrides */
+.border-indigo-500,
+.border-blue-500,
+.border-green-500 {
+  border-color: var(--accent-color) !important;
+}
+
+/* Background gradient overrides */
+.bg-gradient-to-r,
+.bg-gradient-to-br {
+  background: var(--bg-primary) !important;
+}
+
+/* Icon colors */
+i,
+svg {
+  color: inherit;
+}
+
+/* Image borders */
+img {
+  border-color: var(--border-color) !important;
+}
+
+/* Dividers */
+hr,
+.divider {
+  border-color: var(--border-color) !important;
+  background-color: var(--border-color) !important;
+}
+
+/* Overlay backgrounds */
+.bg-black {
+  background-color: var(--bg-primary) !important;
+}
+
+.bg-opacity-30 {
+  opacity: 0.3;
+}
+
+/* Ensure smooth transitions */
+*,
+*::before,
+*::after {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
+/* Force body and html to use theme variables and transition */
+body,
+html {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+
+/* Ensure all direct children of body also transition */
+body > * {
+  transition: background-color 0.3s ease, color 0.3s ease !important;
+}
+

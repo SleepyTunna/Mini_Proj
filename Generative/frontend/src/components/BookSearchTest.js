@@ -57,7 +57,7 @@ const BookSearchTest = () => {
 
   return (
     <div className="max-w-4xl mx-auto p-6">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800">Google Books API Test</h2>
+      <h2 className="heading-medium mb-6" style={{ color: 'var(--text-primary)' }}>Google Books API Test</h2>
       
       <form onSubmit={handleSearch} className="mb-8">
         <div className="flex gap-2">
@@ -66,12 +66,20 @@ const BookSearchTest = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search for books..."
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className="flex-1 px-4 py-2 rounded-lg focus:outline-none focus:ring-2"
+            style={{
+              backgroundColor: 'var(--bg-primary)',
+              color: 'var(--text-primary)',
+              borderColor: 'var(--border-color)',
+              borderWidth: '1px',
+              borderStyle: 'solid'
+            }}
           />
           <button
             type="submit"
             disabled={loading || !searchTerm.trim()}
-            className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white px-6 py-2 rounded-lg transition-colors duration-200"
+            className="btn-modern"
+            style={{ opacity: (loading || !searchTerm.trim()) ? 0.5 : 1 }}
           >
             {loading ? 'Searching...' : 'Search Books'}
           </button>
@@ -79,29 +87,30 @@ const BookSearchTest = () => {
       </form>
       
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
-          {error}
+        <div className="card-modern mb-6" style={{ borderColor: 'var(--accent-color)', borderWidth: '2px' }}>
+          <p style={{ color: 'var(--accent-color)' }}>{error}</p>
         </div>
       )}
       
       {books.length > 0 && (
         <div>
-          <h3 className="text-xl font-semibold mb-4 text-gray-800">Search Results</h3>
+          <h3 className="heading-medium mb-4" style={{ color: 'var(--text-primary)' }}>Search Results</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {books.map((book, index) => (
-              <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+              <div key={index} className="card-modern">
                 <div className="p-4">
                   <div className="flex justify-center mb-4">
                     <img 
                       src={book.thumbnail} 
                       alt={book.title}
                       className="h-48 object-contain"
+                      style={{ borderColor: 'var(--border-color)' }}
                     />
                   </div>
-                  <h4 className="text-lg font-semibold mb-2 text-gray-800 line-clamp-2">{book.title}</h4>
-                  <p className="text-sm text-gray-600 mb-2">{book.authors}</p>
-                  <p className="text-xs text-gray-500 mb-3 line-clamp-3">{book.description}</p>
-                  <div className="flex justify-between text-xs text-gray-400 mb-3">
+                  <h4 className="heading-medium mb-2 line-clamp-2" style={{ color: 'var(--text-primary)' }}>{book.title}</h4>
+                  <p className="text-sm mb-2" style={{ color: 'var(--text-secondary)' }}>{book.authors}</p>
+                  <p className="text-xs mb-3 line-clamp-3" style={{ color: 'var(--text-tertiary)' }}>{book.description}</p>
+                  <div className="flex justify-between text-xs mb-3" style={{ color: 'var(--text-tertiary)' }}>
                     <span>{book.publishedDate}</span>
                     <span>{book.pageCount} pages</span>
                   </div>
@@ -109,7 +118,7 @@ const BookSearchTest = () => {
                     href={book.url} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="inline-block w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg transition-colors duration-200 text-sm"
+                    className="btn-modern w-full text-center block"
                   >
                     View Book
                   </a>
